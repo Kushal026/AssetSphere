@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: assetsphere-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: DATABASE_SSL
+        value: "true"
+      - key: ENABLE_BACKUP_SCHEDULER
+        value: "true"
+      - key: BACKUP_CRON_SCHEDULE
+        value: "0 2 * * *"
+      - key: SUPABASE_DOCUMENTS_BUCKET
+        value: asset-documents
+      - key: SUPABASE_BACKUPS_BUCKET
+        value: asset-backups
+      - key: CORS_ORIGIN
+        sync: false
+      - key: FRONTEND_PUBLIC_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

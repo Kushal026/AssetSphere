@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#FAF6F0] text-[#2A1B0C] font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.enterprise-card {
+  @apply bg-white border border-[#E5D7C3] rounded-lg;
+}
+
+.enterprise-panel {
+  @apply bg-white border border-[#E5D7C3] rounded-lg divide-y divide-[#F1E7D8];
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-[#533416] px-3.5 py-2 text-xs font-medium text-[#FAF6F0] transition-colors hover:bg-[#3D250E] focus:outline-none focus:ring-2 focus:ring-[#CE7F20] focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-[#D8C6AC] bg-white px-3.5 py-2 text-xs font-medium text-[#533416] transition-colors hover:bg-[#F7EFE2] hover:text-[#3D250E] focus:outline-none focus:ring-2 focus:ring-[#CE7F20] focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-800 transition-colors hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.input-field {
+  @apply w-full rounded-md border border-[#D8C6AC] bg-white px-3 py-1.5 text-sm text-[#2A1B0C] placeholder-[#9B856E] transition-colors focus:border-[#CE7F20] focus:outline-none focus:ring-1 focus:ring-[#CE7F20] disabled:bg-[#F4ECE0] disabled:text-[#7A644E];
+}
+
+.label-text {
+  @apply block text-[11px] font-semibold uppercase tracking-wider text-[#6E5943] mb-1.5;
+}
